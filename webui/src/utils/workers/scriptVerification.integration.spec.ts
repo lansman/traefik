@@ -1,9 +1,9 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest'
 
 import verifySignature from './scriptVerification'
 
 describe('Script Signature Verification - Integration Tests', () => {
-  let fetchMock: ReturnType<typeof vi.fn>
+  let fetchMock: Mock<typeof fetch>
 
   const SCRIPT_URL = 'https://example.com/script.js'
   const SIGNATURE_URL = 'https://example.com/script.js.sig'
@@ -15,12 +15,12 @@ describe('Script Signature Verification - Integration Tests', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    fetchMock = vi.fn()
+    fetchMock = vi.fn<typeof fetch>()
     globalThis.fetch = fetchMock
   })
 
   it('should verify a valid script with correct signature through real worker', async () => {
-    fetchMock.mockImplementation((url: string) => {
+    fetchMock.mockImplementation((url) => {
       if (url === SCRIPT_URL) {
         return Promise.resolve(
           new Response(VALID_SCRIPT, {
@@ -49,7 +49,7 @@ describe('Script Signature Verification - Integration Tests', () => {
   }, 15000)
 
   it('should reject a corrupted script with mismatched signature', async () => {
-    fetchMock.mockImplementation((url: string) => {
+    fetchMock.mockImplementation((url) => {
       if (url === SCRIPT_URL) {
         return Promise.resolve(
           new Response(CORRUPTED_SCRIPT, {
@@ -78,7 +78,7 @@ describe('Script Signature Verification - Integration Tests', () => {
   }, 15000)
 
   it('should reject script with invalid signature format', async () => {
-    fetchMock.mockImplementation((url: string) => {
+    fetchMock.mockImplementation((url) => {
       if (url === SCRIPT_URL) {
         return Promise.resolve(
           new Response(VALID_SCRIPT, {
@@ -107,7 +107,7 @@ describe('Script Signature Verification - Integration Tests', () => {
   it('should reject script with wrong public key', async () => {
     const WRONG_PUBLIC_KEY = 'MCowBQYDK2VwAyEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=='
 
-    fetchMock.mockImplementation((url: string) => {
+    fetchMock.mockImplementation((url) => {
       if (url === SCRIPT_URL) {
         return Promise.resolve(
           new Response(VALID_SCRIPT, {
