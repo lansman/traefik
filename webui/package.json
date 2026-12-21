@@ -98,8 +98,8 @@
   "packageManager": "yarn@4.13.0",
   "resolutions": {
     "form-data": "4.0.4",
-    "js-yaml": "4.1.1",
+    "js-yaml": "4.3.3",
     "@csstools/css-syntax-patches-for-csstree": "1.1.4",
-    "undici": "7.27.0"
+    "undici": "7.30.5"
   }
 }
